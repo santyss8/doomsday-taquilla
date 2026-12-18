@@ -28,7 +28,7 @@ CLAUDE.md             reglas del actualizador automático
 2. Corre `node scripts/validate.mjs` y commitea con el prefijo `data:` citando la fuente.
 3. Al llegar a `main`, el workflow **Publicar en GitHub Pages** vuelve a validar y a correr los tests. Si algo falla, no se despliega y queda en línea la versión anterior.
 
-El validador rechaza, entre otras cosas: campos faltantes o desconocidos, tipos incorrectos, números negativos o fuera de rango, un total que baja o que más que se triplica de un día al otro, fechas futuras, textos con `<` o `>` o de más de 120 caracteres, URLs que no son https o de dominios fuera de la lista, archivos de más de 20 KB y commits `data:` que tocan otros archivos.
+El validador rechaza, entre otras cosas: campos faltantes o desconocidos, tipos incorrectos, números negativos o fuera de rango, un total que baja o que más que se triplica de un día al otro, fechas futuras, textos con `<` o `>` o de más de 120 caracteres, URLs que no son https o de dominios fuera de la lista, archivos de más de 20 KB y commits `data:` que tocan otros archivos. En CI revisa todos los commits del push o del pull request, no solo el último.
 
 ## Uso local
 Requiere Node 22 o superior y Python 3 (solo para servir los archivos).

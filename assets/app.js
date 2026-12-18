@@ -40,6 +40,7 @@ function isFramed() {
 if (isFramed()) {
   const page = $("page");
   clear(page);
+  document.querySelector(".skip")?.remove(); // apuntaría a un contenido que ya no existe
   const box = el("div", "framed");
   box.appendChild(el("p", null, "Este sitio no se muestra dentro de otras páginas."));
   const a = el("a", null, "Abrir el rastreador de taquilla directamente");

@@ -5,6 +5,8 @@
 // Controla: esquema, tipos y rangos (assets/core.js), tamaño ≤ 20 KB, fecha no futura
 // (hora de Montevideo), total que no baja ni se multiplica por más de 3 respecto de la
 // versión anterior en git, y que un commit "data:" solo toque data/data.json.
+// Con VALIDATE_BASE y VALIDATE_HEAD (SHAs) revisa todos los commits del rango
+// (push o pull request); sin ellos, o si el rango no sirve, revisa solo el último.
 import { readFileSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -87,17 +89,41 @@ export function previousVersion(root, currentText) {
   return parent === null ? null : { ref: "HEAD~1", text: parent };
 }
 
-export function lastCommit(root) {
-  const subject = tryGit(root, ["log", "-1", "--format=%s"]);
+function commitInfo(root, rev) {
+  const subject = tryGit(root, ["log", "-1", "--format=%s", rev]);
   if (subject === null) return null;
-  const files = git(root, ["diff-tree", "--root", "--no-commit-id", "--name-only", "-r", "HEAD"])
+  const files = git(root, ["diff-tree", "--root", "--no-commit-id", "--name-only", "-r", rev])
     .split("\n").map((s) => s.trim()).filter(Boolean);
-  return { subject: subject.trim(), files };
+  return { rev: rev === "HEAD" ? "HEAD" : rev.slice(0, 7), subject: subject.trim(), files };
+}
+
+export function lastCommit(root) {
+  return commitInfo(root, "HEAD");
+}
+
+const SHA_RE = /^[0-9a-f]{40}$/;
+const MAX_RANGE = 500;
+
+/**
+ * Commits del rango base..head (un push o un pull request), del más viejo al más nuevo.
+ * Devuelve null si el rango no se puede usar (rama nueva, SHA inválido o desconocido):
+ * en ese caso se revisa solo el último commit.
+ */
+export function commitsInRange(root, base, head) {
+  if (head === "HEAD") head = tryGit(root, ["rev-parse", "HEAD"])?.trim();
+  if (!SHA_RE.test(base ?? "") || !SHA_RE.test(head ?? "") || /^0+$/.test(base)) return null;
+  // Ancestro común: en un PR, los commits propios del PR aunque main haya avanzado;
+  // en un push forzado, todo lo nuevo desde el punto en que se separaron.
+  const from = tryGit(root, ["merge-base", base, head])?.trim();
+  if (!from) return null;
+  const revs = git(root, ["rev-list", "--reverse", `${from}..${head}`]).split("\n").map((s) => s.trim()).filter(Boolean);
+  if (revs.length > MAX_RANGE) return null;
+  return revs.map((r) => commitInfo(root, r)).filter(Boolean);
 }
 
 /* ---------- ejecución completa ---------- */
 
-export function run({ root, today = todayInMontevideo() } = {}) {
+export function run({ root, today = todayInMontevideo(), range = null } = {}) {
   const errors = [];
   const warnings = [];
   const file = join(root, DATA_PATH);
@@ -116,20 +142,36 @@ export function run({ root, today = todayInMontevideo() } = {}) {
   }
   errors.push(...validateText(text, { today, prevText: prev ? prev.text : null }));
 
+  let checked = [];
   if (isRepo) {
-    const c = lastCommit(root);
-    if (c) errors.push(...checkDataCommit(c.subject, c.files));
-    else warnings.push("el repositorio no tiene commits: no se revisa el último commit");
+    let commits = null;
+    if (range) {
+      commits = commitsInRange(root, range.base, range.head);
+      if (!commits) warnings.push(`no se pudo usar el rango ${String(range.base).slice(0, 7)}..${String(range.head).slice(0, 7)}: se revisa solo el último commit`);
+    }
+    if (!commits) {
+      const c = lastCommit(root);
+      commits = c ? [c] : [];
+      if (!c) warnings.push("el repositorio no tiene commits: no se revisa el último commit");
+    }
+    for (const c of commits) {
+      errors.push(...checkDataCommit(c.subject, c.files).map((e) => `${c.rev} "${c.subject}": ${e}`));
+    }
+    checked = commits.map((c) => c.rev);
   }
-  return { errors, warnings, prevRef: prev ? prev.ref : null };
+  return { errors, warnings, prevRef: prev ? prev.ref : null, checked };
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 if (isMain) {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  const { errors, warnings, prevRef } = run({ root });
+  // En CI, los workflows pasan el rango del push o del PR por variables de entorno.
+  const { VALIDATE_BASE: base, VALIDATE_HEAD: head } = process.env;
+  const range = base ? { base, head: head || "HEAD" } : null;
+  const { errors, warnings, prevRef, checked } = run({ root, range });
   for (const w of warnings) console.log(`aviso: ${w}`);
   if (prevRef) console.log(`comparado con ${prevRef}:${DATA_PATH}`);
+  if (checked.length) console.log(`commits revisados: ${checked.length} (${checked.join(", ")})`);
   if (errors.length) {
     for (const e of errors) console.error(`ERROR: ${e}`);
     console.error(`\n${errors.length} error(es). ${DATA_PATH} NO es válido.`);

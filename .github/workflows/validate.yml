@@ -19,7 +19,7 @@ jobs:
       - name: Descargar el repositorio
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2 # el validador compara data.json con la versión del commit anterior
+          fetch-depth: 0 # historial completo: revisa todos los commits del push o PR y compara con la versión anterior
           persist-credentials: false
 
       - name: Preparar Node
@@ -28,6 +28,11 @@ jobs:
           node-version: 24
 
       - name: Validar data/data.json
+        env:
+          # Rango de commits a revisar: el del pull request o el del push.
+          # En una ejecución manual no hay rango y se revisa solo el último commit.
+          VALIDATE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          VALIDATE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node scripts/validate.mjs
 
       - name: Tests

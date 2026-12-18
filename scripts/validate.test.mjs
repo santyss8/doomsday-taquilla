@@ -181,3 +181,66 @@ describe("commit \"data:\" en un repositorio git real (temporal)", () => {
     assert.ok(has(r.errors, /bajó: 160 → 140/), r.errors.join("\n"));
   });
 });
+
+describe("todos los commits del push o PR (rango base..head)", () => {
+  let dir;
+  const sha = {};
+  const g = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const writeData = (total) => {
+    const d = good();
+    d.doomsday.total = total;
+    writeFileSync(join(dir, "data", "data.json"), JSON.stringify(d, null, 2));
+  };
+  before(() => {
+    dir = mkdtempSync(join(tmpdir(), "doomsday-range-"));
+    mkdirSync(join(dir, "data"));
+    g("init", "-q", "-b", "main");
+    g("config", "user.name", "Test");
+    g("config", "user.email", "test@example.invalid");
+    writeData(135.9);
+    writeFileSync(join(dir, "README.md"), "inicial\n");
+    g("add", ".");
+    g("commit", "-q", "-m", "chore: inicial");
+    sha.base = g("rev-parse", "HEAD");
+    // rama desviada (como main que avanzó mientras se trabajaba en un PR)
+    g("checkout", "-q", "-b", "otra");
+    writeFileSync(join(dir, "OTRA.md"), "x\n");
+    g("add", ".");
+    g("commit", "-q", "-m", "chore: otra rama");
+    sha.otra = g("rev-parse", "HEAD");
+    g("checkout", "-q", "main");
+    // commit intermedio "data:" que toca otro archivo
+    writeData(150);
+    writeFileSync(join(dir, "README.md"), "modificado\n");
+    g("add", ".");
+    g("commit", "-q", "-m", "data: intermedio (fuente: Variety)");
+    sha.mid = g("rev-parse", "HEAD");
+    // último commit "data:" correcto
+    writeData(160);
+    g("add", ".");
+    g("commit", "-q", "-m", "data: final (fuente: Variety)");
+    sha.head = g("rev-parse", "HEAD");
+  });
+  after(() => rmSync(dir, { recursive: true, force: true }));
+
+  test("sin rango solo se revisa el último commit (el intermedio pasaría)", () => {
+    const r = run({ root: dir, today: TODAY });
+    assert.deepEqual(r.errors, []);
+    assert.deepEqual(r.checked, ["HEAD"]);
+  });
+  test("con el rango del push detecta el commit \"data:\" intermedio que toca otros archivos", () => {
+    const r = run({ root: dir, today: TODAY, range: { base: sha.base, head: sha.head } });
+    assert.equal(r.checked.length, 2);
+    assert.ok(has(r.errors, new RegExp(`${sha.mid.slice(0, 7)} "data: intermedio.*modifica otros archivos: README\\.md`)), r.errors.join("\n"));
+  });
+  test("si la base no es ancestro (PR con main adelantado) usa el ancestro común", () => {
+    const r = run({ root: dir, today: TODAY, range: { base: sha.otra, head: sha.head } });
+    assert.equal(r.checked.length, 2);
+    assert.ok(has(r.errors, /data: intermedio/), r.errors.join("\n"));
+  });
+  test("rango inválido (rama nueva, SHA en ceros) vuelve al último commit con aviso", () => {
+    const r = run({ root: dir, today: TODAY, range: { base: "0".repeat(40), head: sha.head } });
+    assert.deepEqual(r.checked, ["HEAD"]);
+    assert.ok(r.warnings.some((w) => /no se pudo usar el rango/.test(w)), r.warnings.join("\n"));
+  });
+});

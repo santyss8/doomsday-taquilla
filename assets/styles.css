@@ -54,7 +54,7 @@ a:hover{color:#7cf3bb}
 h1{position:relative;font-family:var(--display);font-weight:400;margin:.02em 0 0;line-height:.82;letter-spacing:.015em;
   font-size:clamp(84px,24vw,220px);
   color:#e9efec;
-  background:linear-gradient(180deg,#ffffff 0%,#d3dcd7 38%,#5c6b63 50%,#a9b7b0 63%,#f3f7f5 100%);
+  background:linear-gradient(180deg,#ffffff 0%,#d3dcd7 38%,#74837b 50%,#a9b7b0 63%,#f3f7f5 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 8px 30px rgba(0,0,0,.6))}
 .money{position:relative;margin-top:clamp(28px,5vh,48px)}
