@@ -1,0 +1,11 @@
+{
+  "name": "doomsday-taquilla",
+  "private": true,
+  "description": "Rastreador de taquilla de Avengers: Doomsday. Página de fans no oficial. Sin dependencias.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test scripts/validate.test.mjs scripts/core.test.mjs"
+  }
+}

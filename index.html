@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avengers: Doomsday · Rastreador de taquilla</title>
+<meta name="description" content="Página de fans no oficial: cuánto lleva recaudado Avengers: Doomsday y cuánto le falta para la más taquillera de 2026 y el récord histórico.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="wrap" id="page">
+  <header class="bar">
+    <span class="brand">Rastreador de taquilla</span>
+    <span class="live"><i aria-hidden="true"></i><span id="day">En cines</span></span>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <div class="hero">
+      <div class="halo" aria-hidden="true"></div>
+      <svg class="rings" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor"><circle cx="200" cy="200" r="190" stroke-opacity=".10"/><circle cx="200" cy="200" r="150" stroke-opacity=".16" stroke-dasharray="2 6"/><circle cx="200" cy="200" r="110" stroke-opacity=".12"/><circle cx="200" cy="200" r="70" stroke-opacity=".22" stroke-dasharray="40 10"/></g><g stroke="currentColor" stroke-opacity=".35" id="tk"></g></svg>
+      <p class="kick">Avengers</p>
+      <h1>Doomsday</h1>
+
+      <p class="status" id="status" role="status">Cargando datos…</p>
+      <noscript><p class="errorbox">Esta página necesita JavaScript para mostrar las cifras.</p></noscript>
+      <div class="errorbox" id="errorBox" role="alert" hidden>
+        <p class="errtitle">No pudimos mostrar las cifras.</p>
+        <p id="errorMsg">Los datos no cargaron o no pasaron la verificación.</p>
+        <p>Última fecha de datos conocida: <b id="errorDate">desconocida</b>.</p>
+      </div>
+
+      <div class="money" id="money" hidden>
+        <p class="label">Recaudado en el mundo hasta ahora</p>
+        <p class="big"><span class="sr" id="totalSr"></span><span aria-hidden="true"><small>US$</small><span id="total">—</span> M</span></p>
+        <ul class="breakdown" id="breakdown" aria-label="Desglose del total"></ul>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+
+    <section id="carrera" class="rise" aria-labelledby="carreraTitle" hidden>
+      <p class="eyebrow">La carrera</p>
+      <h2 id="carreraTitle"></h2>
+      <p class="sub" id="carreraSub">De cero al récord histórico. La línea punteada muestra hasta dónde llegaría en el escenario base.</p>
+      <div class="race" role="img" id="raceFig">
+        <div class="track">
+          <div class="proj" id="proj"></div>
+          <div class="fill" id="fill"></div>
+          <div class="mark gold" id="mLead"><span class="tag gold up">Líder 2026</span></div>
+          <div class="mark silver" id="mRec"><span class="tag silver down">Récord</span></div>
+        </div>
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+      <div class="stats">
+        <div class="stat gold"><div><div class="k" id="kLead">Líder 2026</div></div><div class="v" id="sLead">—</div></div>
+        <div class="stat silver"><div><div class="k" id="kRec">Récord histórico</div></div><div class="v" id="sRec">—</div></div>
+        <div class="stat em"><div><div class="k" id="kProj">Proyección base</div><div class="x" id="sRange">—</div></div><div class="v" id="sProj">—</div></div>
+      </div>
+    </section>
+
+    <section id="apertura" class="rise" aria-labelledby="aperturaTitle" hidden>
+      <p class="eyebrow">Apertura · EE.UU. y Canadá</p>
+      <h2 id="aperturaTitle">¿La mayor apertura de la historia?</h2>
+      <div class="duel">
+        <div class="side em">
+          <div class="k" id="oKind">Pronóstico</div>
+          <div class="v"><span id="oProj">—</span><small>M</small></div>
+          <div class="x" id="oRange"></div>
+        </div>
+        <div class="vs" aria-hidden="true">VS</div>
+        <div class="side gold r">
+          <div class="k">Récord actual</div>
+          <div class="v"><span id="oRec">—</span><small>M</small></div>
+          <div class="x" id="oRecName"></div>
+        </div>
+      </div>
+      <p class="pill" id="oPill"></p>
+      <p class="note2" id="oNote" hidden></p>
+    </section>
+
+    <section id="ranking" class="rise" aria-labelledby="rankingTitle" hidden>
+      <p class="eyebrow">Ranking mundial 2026</p>
+      <h2 id="rankingTitle">Contra los grandes del año</h2>
+      <ol class="rank" id="rank"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>Datos al <span id="asOf">—</span>.</b> Cifras en millones de dólares estadounidenses, según las fuentes citadas. Los escenarios de total final son <span id="noteFoot">estimación propia</span>, no cifras publicadas.</p>
+    <div id="sourcesWrap" hidden>
+      <p class="srclabel" id="srcLabel">Fuentes:</p>
+      <ul class="sources" id="sources" aria-labelledby="srcLabel"></ul>
+    </div>
+    <p>Página de fans no oficial, sin relación con Marvel Studios ni Disney.</p>
+  </footer>
+</div>
+</body>
+</html>

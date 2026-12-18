@@ -1,0 +1,34 @@
+name: Validar datos y tests
+
+# Corre en cada push y pull request. pages.yml también lo llama (workflow_call)
+# para que el despliegue dependa de que pase.
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validación de data.json y tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2 # el validador compara data.json con la versión del commit anterior
+          persist-credentials: false
+
+      - name: Preparar Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Validar data/data.json
+        run: node scripts/validate.mjs
+
+      - name: Tests
+        run: node --test scripts/validate.test.mjs scripts/core.test.mjs

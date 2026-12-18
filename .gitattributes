@@ -1,0 +1,4 @@
+# Finales de línea LF en todo el repo (mismos bytes en Windows y en CI)
+* text=auto eol=lf
+*.woff2 binary
+*.png binary

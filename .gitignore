@@ -1,0 +1,28 @@
+# Secretos y credenciales: nunca al repositorio
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+credentials*.json
+secrets*.json
+.npmrc
+
+# Dependencias y artefactos (el proyecto no tiene dependencias)
+node_modules/
+_site/
+coverage/
+*.log
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+.claude/settings.local.json
