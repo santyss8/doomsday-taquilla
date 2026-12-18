@@ -100,6 +100,13 @@ describe("otros rechazos", () => {
     d.scenarios.note = "x".repeat(121);
     assert.ok(has(check(d), /scenarios\.note: supera 120 caracteres/));
   });
+  test("caracteres de control o de dirección bidi en un texto", () => {
+    for (const bad of ["Spider\u202eMan", "Toy\u0000Story", "Mi\u2066chael"]) {
+      const d = good();
+      d.top2026[2].name = bad;
+      assert.ok(has(check(d), /top2026\[2\]\.name: contiene caracteres de control/), JSON.stringify(bad));
+    }
+  });
   test("campo desconocido", () => {
     const d = good();
     d.leader.poster = "x";

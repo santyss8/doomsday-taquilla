@@ -97,7 +97,7 @@ export function isAllowedUrl(s) {
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 // Caracteres de control y de dirección bidi (permiten disfrazar texto).
-const BAD_CHARS = /[\u0000-\u001f\u007f‪-‮⁦-⁩]/;
+const BAD_CHARS = /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/;
 
 /**
  * Valida la forma, los tipos, los rangos y los textos de data.json.

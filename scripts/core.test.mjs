@@ -1,6 +1,9 @@
 // Tests del módulo compartido (formato uruguayo, fechas, URLs).
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { formatUSD, formatInt, formatPct, formatAmount, isAllowedUrl, isValidDate, todayInMontevideo } from "../assets/core.js";
 
 const sp = (s) => s.replace(/ /g, " ");
@@ -25,6 +28,19 @@ test("fechas", () => {
   // 02:30 UTC del 18/12 todavía es 17/12 en Montevideo (UTC−3)
   assert.equal(todayInMontevideo(new Date("2026-12-18T02:30:00Z")), "2026-12-17");
   assert.equal(todayInMontevideo(new Date("2026-12-18T03:30:00Z")), "2026-12-18");
+});
+
+test("el código y los datos no contienen caracteres invisibles ni de dirección bidi", () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const files = ["index.html", "assets/app.js", "assets/core.js", "assets/styles.css", "data/data.json",
+    "scripts/validate.mjs", "scripts/validate.test.mjs", "scripts/core.test.mjs", "scripts/extract-fonts.mjs",
+    ".github/workflows/validate.yml", ".github/workflows/pages.yml", "CLAUDE.md"];
+  const invisible = /[\u200b-\u200f\u202a-\u202e\u2066-\u2069\u00ad\ufeff]/;
+  for (const f of files) {
+    readFileSync(join(root, f), "utf8").split("\n").forEach((line, i) => {
+      assert.ok(!invisible.test(line), `${f}:${i + 1} tiene un carácter invisible`);
+    });
+  }
 });
 
 test("lista de dominios permitidos", () => {
