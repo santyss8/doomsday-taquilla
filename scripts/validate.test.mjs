@@ -6,18 +6,24 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { todayInMontevideo } from "../assets/core.js";
 import { validateText, checkAgainstPrevious, checkNotFuture, checkDataCommit, run } from "./validate.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const GOOD_TEXT = readFileSync(join(root, "data", "data.json"), "utf8");
+// Dato de prueba fijo: así los tests no dependen de las actualizaciones diarias de data/data.json.
+const GOOD_TEXT = readFileSync(join(root, "scripts", "fixtures", "data.good.json"), "utf8");
+const REAL_TEXT = readFileSync(join(root, "data", "data.json"), "utf8");
 const good = () => JSON.parse(GOOD_TEXT);
 const TODAY = "2026-12-17";
 const check = (obj, opts = {}) => validateText(JSON.stringify(obj, null, 2), { today: TODAY, ...opts });
 const has = (errors, re) => errors.some((e) => re.test(e));
 
 describe("datos buenos", () => {
-  test("acepta el data.json del repositorio", () => {
+  test("acepta el dato de prueba fijo", () => {
     assert.deepEqual(validateText(GOOD_TEXT, { today: TODAY }), []);
+  });
+  test("acepta el data.json real del repositorio (con la fecha real de Montevideo)", () => {
+    assert.deepEqual(validateText(REAL_TEXT, { today: todayInMontevideo() }), []);
   });
   test("acepta una actualización normal respecto de la versión anterior", () => {
     const next = good();

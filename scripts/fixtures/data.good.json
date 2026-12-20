@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-17",
+  "doomsday": {
+    "total": 135.9,
+    "breakdown": [
+      { "label": "Día 1 internacional", "value": 101.3, "date": "2026-12-16" },
+      { "label": "Preestrenos en Latinoamérica", "value": 34.6 }
+    ]
+  },
+  "leader": { "name": "Spider-Man: Brand New Day", "total": 2539.8, "openDom": 360.0 },
+  "record": { "name": "Avengers: Endgame", "total": 2925.5, "openDom": 357.1 },
+  "opening": {
+    "kind": "forecast",
+    "median": 392.5,
+    "low": 270,
+    "high": 427,
+    "count": 8,
+    "officialDate": "2026-12-20"
+  },
+  "scenarios": { "low": 2160, "base": 2730, "high": 3413, "note": "estimación propia" },
+  "top2026": [
+    { "name": "Spider-Man: Brand New Day", "total": 2539.8 },
+    { "name": "The Odyssey", "total": 1812.0 },
+    { "name": "Toy Story 5", "total": 1149.7 },
+    { "name": "Michael", "total": 1021.4 },
+    { "name": "The Super Mario Galaxy Movie", "total": 1013.3 }
+  ],
+  "sources": [
+    { "name": "Variety", "url": "https://variety.com/2026/film/box-office/avengers-doomsday-box-office-100-million-internationally-opening-day-1236978251/" },
+    { "name": "Screen Daily", "url": "https://www.screendaily.com/news/avengers-doomsday-posts-101-3m-international-opening-day-box-office-led-by-china-uk-record/5223512.article" },
+    { "name": "The Numbers", "url": "https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/released-in-2026" },
+    { "name": "Disney", "url": "https://thewaltdisneycompany.com/news/avengers-endgame-box-office-record/" }
+  ]
+}
