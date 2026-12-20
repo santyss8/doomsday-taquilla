@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "asOf": "2026-12-19",
   "doomsday": {
-    "total": 318.4,
+    "total": 533.0,
     "breakdown": [
-      { "label": "Internacional hasta el 18/12", "value": 243.4, "date": "2026-12-16" },
-      { "label": "Preestrenos en EE.UU. y Canadá", "value": 75.0, "date": "2026-12-17" }
+      { "label": "Internacional hasta el 18/12", "value": 353.0, "date": "2026-12-16" },
+      { "label": "EE.UU. y Canadá hasta el 18/12", "value": 180.0, "date": "2026-12-17" }
     ]
   },
   "leader": { "name": "Spider-Man: Brand New Day", "total": 2539.8, "openDom": 360.0 },
@@ -32,6 +32,7 @@
     { "name": "The Numbers", "url": "https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/released-in-2026" },
     { "name": "The Numbers (Doomsday)", "url": "https://www.the-numbers.com/movie/Avengers-Doomsday-(2026)" },
     { "name": "Screen Daily (2 días)", "url": "https://www.screendaily.com/news/record-us-box-office-previews-power-avengers-doomsday-to-318-4m-global-after-two-days/5223567.article" },
+    { "name": "The Numbers (sábado)", "url": "https://www.the-numbers.com/news/261970830-Saturday-update-Avengers-Doomsday-sets-an-opening-day-record-on-its-way-to-380-million-plus" },
     { "name": "Disney", "url": "https://thewaltdisneycompany.com/news/avengers-endgame-box-office-record/" }
   ]
 }
