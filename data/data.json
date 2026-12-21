@@ -21,7 +21,7 @@
   "scenarios": { "low": 2160, "base": 2730, "high": 3413, "note": "estimación propia" },
   "top2026": [
     { "name": "Spider-Man: Brand New Day", "total": 2540.0 },
-    { "name": "The Odyssey", "total": 1812.3 },
+    { "name": "The Odyssey", "total": 1812.7 },
     { "name": "Toy Story 5", "total": 1149.7 },
     { "name": "Michael", "total": 1021.4 },
     { "name": "The Super Mario Galaxy Movie", "total": 1013.3 }
