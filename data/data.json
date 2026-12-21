@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "doomsday": {
-    "total": 975.0,
+    "total": 977.2,
     "breakdown": [
-      { "label": "Internacional hasta el 20/12", "value": 610.0, "date": "2026-12-16" },
+      { "label": "Internacional al 21/12", "value": 612.2, "date": "2026-12-16" },
       { "label": "EE.UU. y Canadá, apertura", "value": 365.0, "date": "2026-12-18" }
     ]
   },
