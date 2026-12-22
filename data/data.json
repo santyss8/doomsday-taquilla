@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-22",
   "doomsday": {
-    "total": 977.2,
+    "total": 1080.0,
     "breakdown": [
-      { "label": "Internacional al 21/12", "value": 612.2, "date": "2026-12-16" },
-      { "label": "EE.UU. y Canadá, apertura", "value": 365.0, "date": "2026-12-18" }
+      { "label": "Internacional al 21/12", "value": 667.0, "date": "2026-12-16" },
+      { "label": "EE.UU. y Canadá al 21/12", "value": 412.0, "date": "2026-12-18" }
     ]
   },
   "leader": { "name": "Spider-Man: Brand New Day", "total": 2540.0, "openDom": 360.0 },
   "record": { "name": "Avengers: Endgame", "total": 2925.5, "openDom": 357.1 },
   "opening": {
     "kind": "actual",
-    "median": 365.0,
-    "low": 365.0,
-    "high": 365.0,
+    "median": 365.3,
+    "low": 365.3,
+    "high": 365.3,
     "count": 8,
     "officialDate": "2026-12-20"
   },
@@ -34,6 +34,7 @@
     { "name": "Screen Daily (2 días)", "url": "https://www.screendaily.com/news/record-us-box-office-previews-power-avengers-doomsday-to-318-4m-global-after-two-days/5223567.article" },
     { "name": "The Numbers (sábado)", "url": "https://www.the-numbers.com/news/261970830-Saturday-update-Avengers-Doomsday-sets-an-opening-day-record-on-its-way-to-380-million-plus" },
     { "name": "Disney (apertura)", "url": "https://thewaltdisneycompany.com/news/avengers-doomsday-record-box-office-opening/" },
+    { "name": "Variety (1.000 millones)", "url": "https://variety.com/2026/film/box-office/avengers-doomsday-1-billion-six-days-tying-spider-man-brand-new-day-record-1236981384/" },
     { "name": "Disney", "url": "https://thewaltdisneycompany.com/news/avengers-endgame-box-office-record/" }
   ]
 }
