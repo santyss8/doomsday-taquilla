@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-22",
+  "asOf": "2026-12-23",
   "doomsday": {
-    "total": 1080.0,
+    "total": 1080.2,
     "breakdown": [
-      { "label": "Internacional al 21/12", "value": 667.0, "date": "2026-12-16" },
-      { "label": "EE.UU. y Canadá al 21/12", "value": 412.0, "date": "2026-12-18" }
+      { "label": "Internacional al 21/12", "value": 667.7, "date": "2026-12-16" },
+      { "label": "EE.UU. y Canadá al 21/12", "value": 412.5, "date": "2026-12-18" }
     ]
   },
-  "leader": { "name": "Spider-Man: Brand New Day", "total": 2540.0, "openDom": 360.0 },
+  "leader": { "name": "Spider-Man: Brand New Day", "total": 2540.5, "openDom": 360.0 },
   "record": { "name": "Avengers: Endgame", "total": 2925.5, "openDom": 357.1 },
   "opening": {
     "kind": "actual",
@@ -20,7 +20,7 @@
   },
   "scenarios": { "low": 2160, "base": 2730, "high": 3413, "note": "estimación propia" },
   "top2026": [
-    { "name": "Spider-Man: Brand New Day", "total": 2540.0 },
+    { "name": "Spider-Man: Brand New Day", "total": 2540.5 },
     { "name": "The Odyssey", "total": 1812.7 },
     { "name": "Toy Story 5", "total": 1149.7 },
     { "name": "Michael", "total": 1021.4 },
@@ -35,6 +35,7 @@
     { "name": "The Numbers (sábado)", "url": "https://www.the-numbers.com/news/261970830-Saturday-update-Avengers-Doomsday-sets-an-opening-day-record-on-its-way-to-380-million-plus" },
     { "name": "Disney (apertura)", "url": "https://thewaltdisneycompany.com/news/avengers-doomsday-record-box-office-opening/" },
     { "name": "Variety (1.000 millones)", "url": "https://variety.com/2026/film/box-office/avengers-doomsday-1-billion-six-days-tying-spider-man-brand-new-day-record-1236981384/" },
+    { "name": "The Numbers (comparación)", "url": "https://www.the-numbers.com/movies/custom-comparisons/Avengers-Doomsday-(2026)/Avengers-Endgame-(2019)/Avengers-Infinity-War-(2017)/Avengers-Age-of-Ultron/Avengers-The-(2012)" },
     { "name": "Disney", "url": "https://thewaltdisneycompany.com/news/avengers-endgame-box-office-record/" }
   ]
 }
