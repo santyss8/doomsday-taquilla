@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "asOf": "2026-12-24",
   "doomsday": {
-    "total": 1171.4,
+    "total": 1253.0,
     "breakdown": [
-      { "label": "Internacional al 23/12", "value": 715.3, "date": "2026-12-16" },
-      { "label": "EE.UU. y Canadá al 22/12", "value": 456.1, "date": "2026-12-18" }
+      { "label": "Internacional al 24/12", "value": 758.0, "date": "2026-12-16" },
+      { "label": "EE.UU. y Canadá al 23/12", "value": 495.0, "date": "2026-12-18" }
     ]
   },
   "leader": { "name": "Spider-Man: Brand New Day", "total": 2540.5, "openDom": 360.0 },
