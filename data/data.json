@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "doomsday": {
-    "total": 1253.0,
+    "total": 1277.7,
     "breakdown": [
       { "label": "Internacional al 24/12", "value": 758.0, "date": "2026-12-16" },
-      { "label": "EE.UU. y Canadá al 23/12", "value": 495.0, "date": "2026-12-18" }
+      { "label": "EE.UU. y Canadá al 24/12", "value": 519.7, "date": "2026-12-18" }
     ]
   },
   "leader": { "name": "Spider-Man: Brand New Day", "total": 2540.5, "openDom": 360.0 },
@@ -21,7 +21,7 @@
   "scenarios": { "low": 2160, "base": 2730, "high": 3413, "note": "estimación propia" },
   "top2026": [
     { "name": "Spider-Man: Brand New Day", "total": 2540.5 },
-    { "name": "The Odyssey", "total": 1812.7 },
+    { "name": "The Odyssey", "total": 1812.8 },
     { "name": "Toy Story 5", "total": 1149.7 },
     { "name": "Michael", "total": 1021.4 },
     { "name": "The Super Mario Galaxy Movie", "total": 1013.3 }
