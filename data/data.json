@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "asOf": "2026-12-27",
   "doomsday": {
-    "total": 1315.8,
+    "total": 1545.2,
     "breakdown": [
-      { "label": "Internacional al 24/12", "value": 758.0, "date": "2026-12-16" },
-      { "label": "EE.UU. y Canadá al 25/12", "value": 557.8, "date": "2026-12-18" }
+      { "label": "Internacional al 27/12", "value": 908.0, "date": "2026-12-16" },
+      { "label": "EE.UU. y Canadá al 27/12", "value": 637.2, "date": "2026-12-18" }
     ]
   },
   "leader": { "name": "Spider-Man: Brand New Day", "total": 2540.5, "openDom": 360.0 },
@@ -27,8 +27,6 @@
     { "name": "The Super Mario Galaxy Movie", "total": 1013.3 }
   ],
   "sources": [
-    { "name": "Variety", "url": "https://variety.com/2026/film/box-office/avengers-doomsday-box-office-100-million-internationally-opening-day-1236978251/" },
-    { "name": "Screen Daily", "url": "https://www.screendaily.com/news/avengers-doomsday-posts-101-3m-international-opening-day-box-office-led-by-china-uk-record/5223512.article" },
     { "name": "The Numbers", "url": "https://www.the-numbers.com/box-office-records/worldwide/all-movies/cumulative/released-in-2026" },
     { "name": "The Numbers (Doomsday)", "url": "https://www.the-numbers.com/movie/Avengers-Doomsday-(2026)" },
     { "name": "Screen Daily (2 días)", "url": "https://www.screendaily.com/news/record-us-box-office-previews-power-avengers-doomsday-to-318-4m-global-after-two-days/5223567.article" },
@@ -36,6 +34,8 @@
     { "name": "Disney (apertura)", "url": "https://thewaltdisneycompany.com/news/avengers-doomsday-record-box-office-opening/" },
     { "name": "Variety (1.000 millones)", "url": "https://variety.com/2026/film/box-office/avengers-doomsday-1-billion-six-days-tying-spider-man-brand-new-day-record-1236981384/" },
     { "name": "The Numbers (comparación)", "url": "https://www.the-numbers.com/movies/custom-comparisons/Avengers-Doomsday-(2026)/Avengers-Endgame-(2019)/Avengers-Infinity-War-(2017)/Avengers-Age-of-Ultron/Avengers-The-(2012)" },
+    { "name": "The Numbers (Marvel)", "url": "https://www.the-numbers.com/movies/franchise/Marvel-Cinematic-Universe" },
+    { "name": "The Numbers (internacional)", "url": "https://www.the-numbers.com/box-office-records/international/all-movies/cumulative/released-in-2026" },
     { "name": "Disney", "url": "https://thewaltdisneycompany.com/news/avengers-endgame-box-office-record/" }
   ]
 }
